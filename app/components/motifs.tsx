@@ -23,10 +23,10 @@ export function RashiWheelMotif({ className = "" }: { className?: string }) {
       <circle cx="20" cy="20" r="1.4" fill="currentColor" />
       {ticks.map((_, i) => {
         const angle = (i * 30 * Math.PI) / 180;
-        const x1 = 20 + 18 * Math.sin(angle);
-        const y1 = 20 - 18 * Math.cos(angle);
-        const x2 = 20 + 14.5 * Math.sin(angle);
-        const y2 = 20 - 14.5 * Math.cos(angle);
+        const x1 = (20 + 18 * Math.sin(angle)).toFixed(2);
+        const y1 = (20 - 18 * Math.cos(angle)).toFixed(2);
+        const x2 = (20 + 14.5 * Math.sin(angle)).toFixed(2);
+        const y2 = (20 - 14.5 * Math.cos(angle)).toFixed(2);
         return (
           <line
             key={i}

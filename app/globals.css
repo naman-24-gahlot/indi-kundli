@@ -9,6 +9,7 @@
   --marigold: #e2a63b;
   --marigold-soft: #f0c675;
   --line: rgba(244, 234, 217, 0.14);
+  --error: #e2665c;
 }
 
 @theme inline {
@@ -20,6 +21,7 @@
   --color-marigold: var(--marigold);
   --color-marigold-soft: var(--marigold-soft);
   --color-line: var(--line);
+  --color-error: var(--error);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-fraunces);
