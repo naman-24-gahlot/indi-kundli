@@ -38,7 +38,8 @@ export function SessionStatus() {
         type="button"
         onClick={() => {
           clearSession();
-          setUsername(null);
+          // Reload so pages keyed off the session (reading screen) reset too.
+          window.location.reload();
         }}
         className="text-marigold underline underline-offset-4"
       >

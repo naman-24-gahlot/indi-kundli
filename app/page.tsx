@@ -1,13 +1,18 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { HeroQuote } from "./components/HeroQuote";
 import { PageShell } from "./components/PageShell";
 import { SectionDivider } from "./components/SectionDivider";
 import { SessionStatus } from "./components/SessionStatus";
+import { ReadingScreen } from "./components/ReadingScreen";
 import {
   CobraArt,
   HennaPalmArt,
   MoonOrbArt,
   PeacockFeatherArt,
 } from "./components/artifacts";
+import { getSession } from "@/lib/session";
 
 const artifacts = [
   { Art: MoonOrbArt, label: "Chandra", note: "the moon, read first" },
@@ -17,6 +22,20 @@ const artifacts = [
 ];
 
 export default function Home() {
+  const [username, setUsername] = useState<string | null | undefined>(undefined);
+
+  useEffect(() => {
+    setUsername(getSession()?.username ?? null);
+  }, []);
+
+  if (username === undefined) {
+    return <PageShell>{null}</PageShell>; // brief blank shell while the session hydrates
+  }
+
+  if (username !== null) {
+    return <ReadingScreen username={username} />;
+  }
+
   return (
     <PageShell>
       <div className="mx-auto mb-4 h-40 w-40 sm:h-48 sm:w-48">
